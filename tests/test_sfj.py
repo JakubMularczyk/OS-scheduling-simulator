@@ -1,6 +1,7 @@
 from scheduling.sjf import sjf
 from scheduling.task import Task, Slice
 
+
 def test_sjf_runs_shortest_path():
     tasks = [
         Task(id=1, arrival_time=0, burst_time=5),
@@ -14,16 +15,16 @@ def test_sjf_runs_shortest_path():
     ]
     assert sjf(tasks) == expected
 
+
 def test_sjf_ties_by_id():
     tasks = [
         Task(id=2, arrival_time=0, burst_time=3),
         Task(id=1, arrival_time=0, burst_time=3),
     ]
-    expected = [
-        Slice(1, 0, 3),
-        Slice(2,3,6)
-    ]
+    expected = [Slice(1, 0, 3), Slice(2, 3, 6)]
     assert sjf(tasks) == expected
+
+
 def test_sjf_waits_for_next_arrival():
     tasks = [
         Task(id=1, arrival_time=0, burst_time=2),

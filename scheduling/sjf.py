@@ -1,4 +1,6 @@
-from scheduling.task import Task,Slice
+from scheduling.task import Task, Slice
+
+
 def sjf(tasks: list[Task]) -> list[Slice]:
     waiting = sorted(tasks, key=lambda task: task.arrival_time)
     slices = []
@@ -8,11 +10,11 @@ def sjf(tasks: list[Task]) -> list[Slice]:
         if not ready:
             now = waiting[0].arrival_time
             continue
-        task = min(ready, key=lambda task: (task.burst_time, task.arrival_time, task.id))
+        task = min(
+            ready, key=lambda task: (task.burst_time, task.arrival_time, task.id)
+        )
         waiting.remove(task)
-        end=now+task.burst_time
-        slices.append(Slice(task.id,now,end ))
+        end = now + task.burst_time
+        slices.append(Slice(task.id, now, end))
         now = end
     return slices
-
-
