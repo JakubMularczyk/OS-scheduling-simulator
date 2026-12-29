@@ -2,7 +2,7 @@ from collections import deque
 
 
 def fifo(pages: list[int], frames: int) -> int:
-    """Zwraca liczbę błędów stron."""
+
     if frames < 1:
         raise ValueError("frames must be at least 1")
 
