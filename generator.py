@@ -3,7 +3,7 @@ import random
 from pathlib import Path
 
 SEED = 13
-FILE_COUNT = 30
+FILE_COUNT = 3
 TASK_COUNT = 20
 PAGE_COUNT = 100
 
