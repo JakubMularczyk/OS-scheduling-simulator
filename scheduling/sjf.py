@@ -1,4 +1,4 @@
-from scheduling.task import Task, Slice
+from scheduling.task import Slice, Task
 
 
 def sjf(tasks: list[Task]) -> list[Slice]:

@@ -1,8 +1,8 @@
 import pytest
 
+from scheduling.fcfs import fcfs
 from scheduling.round_robin import round_robin
 from scheduling.task import Slice, Task
-from scheduling.fcfs import fcfs
 
 
 def test_round_robin_puts_new_tasks_before_preempted():

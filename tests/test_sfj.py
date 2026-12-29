@@ -1,5 +1,5 @@
 from scheduling.sjf import sjf
-from scheduling.task import Task, Slice
+from scheduling.task import Slice, Task
 
 
 def test_sjf_runs_shortest_path():

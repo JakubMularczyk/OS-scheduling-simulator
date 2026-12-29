@@ -1,5 +1,6 @@
-from scheduling.task import Slice, Task
 from collections import deque
+
+from scheduling.task import Slice, Task
 
 
 def round_robin(tasks: list[Task], quantum: int) -> list[Slice]:

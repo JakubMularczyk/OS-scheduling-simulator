@@ -1,5 +1,6 @@
 from dataclasses import dataclass
-from scheduling.task import Task, Slice
+
+from scheduling.task import Slice, Task
 
 
 @dataclass(frozen=True)

@@ -1,7 +1,7 @@
 import pytest
 
-from scheduling.task import Task, Slice
-from scheduling.metrics import compute_metrics, Metrics
+from scheduling.metrics import Metrics, compute_metrics
+from scheduling.task import Slice, Task
 
 
 def test_empty_list():

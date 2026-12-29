@@ -1,19 +1,27 @@
+from pathlib import Path
+
 from scheduling.fcfs import fcfs
-from scheduling.sjf import sjf
-from scheduling.round_robin import round_robin
 from scheduling.metrics import compute_metrics
+from scheduling.round_robin import round_robin
+from scheduling.sjf import sjf
 from scheduling.task_reader import read_tasks
 
 QUANTUM = 2
 
 
-def main() -> None:
-    tasks = read_tasks("data/example.csv")
+CPU_DATA_DIR = Path("data/cpu")
+
+
+def compare_schedulers(path: Path) -> None:
+
+    print(f"DATA: {path.name}")
+
+    tasks = read_tasks(path)
 
     results = {
         "FCFS": fcfs(tasks),
         "SJF": sjf(tasks),
-        "ROUND-ROBIN": round_robin(tasks,quantum=QUANTUM),
+        "Round-Robin": round_robin(tasks, quantum=QUANTUM),
     }
 
     print(f"{'algorithm':<12}{'waiting':>12}{'turnaround':>12}")
@@ -24,6 +32,15 @@ def main() -> None:
             f"{metrics.avg_waiting_time:>12.2f}"
             f"{metrics.avg_turnaround_time:>12.2f}"
         )
+
+
+def main() -> None:
+
+    for path in sorted(CPU_DATA_DIR.glob("*.csv")):
+        compare_schedulers(path)
+        print()
+        print("#############################")
+        print()
 
 
 if __name__ == "__main__":
