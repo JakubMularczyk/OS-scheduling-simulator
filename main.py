@@ -16,6 +16,7 @@ def main() -> None:
 
     for path in sorted(PAGING_DATA_DIR.glob("*.csv")):
         compare_page_replacement(path, FRAME_COUNTS)
+        print("\n#############################\n")
 
 
 if __name__ == "__main__":
