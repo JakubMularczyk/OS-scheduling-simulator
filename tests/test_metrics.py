@@ -6,7 +6,7 @@ from scheduling.metrics import compute_metrics, Metrics
 
 def test_empty_list():
     with pytest.raises(ValueError):
-        int("No tasks")
+        compute_metrics([], [])
 
 
 def test_fcfs_with_break():
