@@ -1,12 +1,5 @@
-from pathlib import Path
-
 from comparison import compare_page_replacement, compare_schedulers
-
-QUANTUM = 2
-FRAME_COUNTS = [3, 4]
-
-CPU_DATA_DIR = Path("data/cpu")
-PAGING_DATA_DIR = Path("data/paging")
+from config import CPU_DATA_DIR, FRAME_COUNTS, PAGING_DATA_DIR, QUANTUM
 
 
 def main() -> None:

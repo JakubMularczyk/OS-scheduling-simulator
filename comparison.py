@@ -1,4 +1,5 @@
 from pathlib import Path
+
 from paging.fifo import fifo
 from paging.lru import lru
 from paging.page_reader import read_pages

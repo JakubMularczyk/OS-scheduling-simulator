@@ -2,10 +2,7 @@ import csv
 import random
 from pathlib import Path
 
-SEED = 13
-FILE_COUNT = 3
-TASK_COUNT = 20
-PAGE_COUNT = 100
+from config import FILE_COUNT, PAGE_COUNT, SEED, TASK_COUNT
 
 
 def generate_tasks(rng: random.Random) -> list[dict[str, int]]:
@@ -22,8 +19,6 @@ def generate_tasks(rng: random.Random) -> list[dict[str, int]]:
     return rows
 
 
-
-
 def generate_pages(rng: random.Random) -> list[dict[str, int]]:
     rows = []
     for _ in range(PAGE_COUNT):
@@ -33,6 +28,7 @@ def generate_pages(rng: random.Random) -> list[dict[str, int]]:
             page = rng.randint(4, 20)
         rows.append({"page": page})
     return rows
+
 
 def write_csv(path: Path, rows: list[dict[str, int]]) -> None:
 
